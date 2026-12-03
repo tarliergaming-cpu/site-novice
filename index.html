@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Indique au navigateur que c'est une page HTML moderne (HTML5) -->
+<html lang="fr">
+  <!-- <head> : les infos "invisibles" de la page (titre de l'onglet, encodage, style) -->
+  <head>
+    <!-- Permet d'afficher correctement les accents (é, è, à...) -->
+    <meta charset="UTF-8" />
+    <!-- Rend la page lisible sur téléphone -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Le texte affiché dans l'onglet du navigateur -->
+    <title>Lucas</title>
+
+    <!-- <style> : ici on écrit le CSS, qui décrit l'apparence de la page.
+         Structure d'une règle :  sélecteur { propriété: valeur; } -->
+    <style>
+      /* "body" = toute la page */
+        background-color: #6d0d77; /* fond bleu */
+        margin: 0; /* enlève la marge par défaut du navigateur */
+        min-height: 100vh; /* la page prend toute la hauteur de l'écran */
+
+        /* Ces 3 lignes centrent le paragraphe au milieu de l'écran */
+  display: Flex;
+           grid-template-columns: repeat(3, 1fr);
+           gap: 20px;
+           max-width: 900px;
+        justify-content: center; /* centre horizontalement */
+        align-items: center; /* centre verticalement */ align-items: center; /* ... */
+        color: #dc2626; /* texte Violet*/
+        background-color: green; /* encadré blanc pour que le rouge ressorte sur le bleu */
+        font-family: Arial, sans-serif; /* police d'écriture */
+        font-size: 28px; /* taille du texte */
+        padding: 24px 32px; /* espace intérieur : haut/bas puis gauche/droite */
+        border: 4px solid #7414c8; /* bordure rouge */
+        border-radius: 12px; /* coins arrondis */
+      
+    </style>
+  </head>
+
+  <!-- <body> : tout ce qui est visible sur la page -->
+  <body>
+    <!-- <p> = un paragraphe -->
+    <p>Je m'appelle LuCas. J'ai 26 ans. J'habite en France et Je travail comme développeur en tant que Novice.</p>
+  </body>
+</html>
