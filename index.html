@@ -198,6 +198,45 @@
       .carte h3 { margin: 12px 0 6px; font-size: 22px; }
       .carte p { margin: 0; color: var(--gris); }
 
+      /* ---------- Tarifs (paiement Stripe) ---------- */
+      .tarifs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        align-items: stretch;
+      }
+      .tarif {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        background: var(--blanc);
+        border-radius: 20px;
+        padding: 32px 28px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+        text-align: center;
+      }
+      .tarif.mis-en-avant { border: 3px solid var(--rouge); }   /* la carte "semaine" ressort */
+      .tarif .ruban {
+        position: absolute;
+        top: -14px; left: 50%;
+        transform: translateX(-50%);
+        background: var(--rouge);
+        color: var(--blanc);
+        font-size: 13px;
+        font-weight: 700;
+        padding: 4px 14px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+      .tarif .etiquette { align-self: center; }   /* sinon l'étiquette s'étire sur toute la largeur */
+      .tarif h3 { margin: 10px 0 4px; font-size: 22px; }
+      .tarif .prix.fourchette { font-size: 32px; white-space: nowrap; }   /* "799 € à 1 499 €" tient sur une ligne */
+      .tarif .prix { font-size: 44px; font-weight: 800; color: var(--texte); margin: 12px 0 0; line-height: 1.1; }
+      .tarif .prix small { font-size: 16px; font-weight: 600; color: var(--gris); }
+      .tarif .detail { color: var(--gris); margin: 14px 0 0; flex-grow: 1; }   /* pousse le bouton en bas */
+      .tarif .bouton { border: none; cursor: pointer; font-size: 16px; font-family: inherit; }
+      .tarif .info-paiement { font-size: 13px; color: var(--gris); margin: 10px 0 0; min-height: 1.6em; }
+
       /* ---------- Carte du monde ---------- */
       .monde { background: linear-gradient(180deg, #0f172a, var(--texte)); }
       .monde .titre-section h2 { color: var(--blanc); }
@@ -444,6 +483,7 @@
         .menu nav a { margin-left: 14px; font-size: 14px; }
         .apropos { grid-template-columns: 1fr; }
         .cartes { grid-template-columns: 1fr; }
+        .tarifs { grid-template-columns: 1fr; gap: 36px; }
         .trio { grid-template-columns: 1fr; }
         .reservation { grid-template-columns: 1fr; }
         .trio img { aspect-ratio: 3 / 2; }
@@ -453,7 +493,8 @@
       @media (max-width: 480px) {
         .menu nav a:first-child { display: none; }
         .menu nav a:nth-child(2),
-        .menu nav a:nth-child(3) { display: none; }   /* cache aussi "Catégories" et "Monde" : pas assez de place */
+        .menu nav a:nth-child(3),
+        .menu nav a:nth-child(4) { display: none; }   /* cache aussi "Catégories", "Tarifs" et "Monde" : pas assez de place */
         .menu nav a { margin-left: 12px; }
         .menu nav a.bouton-connexion { padding: 7px 14px; }
         .logo { font-size: 17px; white-space: nowrap; }   /* "ICE CUBE." reste sur une seule ligne */
@@ -469,6 +510,7 @@
       <nav>
         <a href="#apropos">À propos</a>
         <a href="#categories">Catégories</a>
+        <a href="#tarifs">Tarifs</a>
         <a href="#monde">Monde</a>
         <a href="#categories" id="lien-reserver">Réserver</a>
         <!-- Bouton Connexion : ouvre la fenêtre "compte" (devient "Mon compte" une fois connecté) -->
@@ -509,9 +551,9 @@
     <dialog class="fenetre" id="fenetre-reservation">
         <div class="fenetre-entete">
           <div>
-            <h2>Réserver un appel</h2>
+            <h2 id="titre-fenetre">Réserver un appel</h2>
             <p>Service choisi : <strong id="service-choisi">—</strong></p>
-            <p>Choisissez un jour, puis une heure : l'appel pour votre devis est gratuit.</p>
+            <p id="sous-titre-fenetre">Choisissez un jour, puis une heure : l'appel pour votre devis est gratuit.</p>
           </div>
           <button class="fermer" id="fermer-fenetre" type="button" aria-label="Fermer">✕</button>
         </div>
@@ -648,6 +690,46 @@
       </div>
     </section>
 
+    <!-- 4 bis. Tarifs : les boutons "Payer" mènent à Stripe (liens à coller dans le script plus bas) -->
+    <section id="tarifs">
+      <div class="contenu">
+        <div class="titre-section apparait">
+          <h2>Mes tarifs</h2>
+          <p>Paiement sécurisé par carte bancaire avec Stripe 🔒</p>
+        </div>
+        <div class="tarifs">
+          <!-- Carte 1 : régie à la journée -->
+          <div class="tarif apparait">
+            <span class="etiquette">Régie</span>
+            <h3>À la journée</h3>
+            <p class="prix">90 €<small> / jour</small></p>
+            <p class="detail">Je m'occupe de toute la technique (son, stream, vidéo) pendant ta journée, sur place ou à distance.</p>
+            <button class="bouton bouton-formule" type="button" data-formule="jour">📅 Choisir ma date</button>
+            <p class="info-paiement">🔐 Paiement avec ton compte, après la date</p>
+          </div>
+          <!-- Carte 2 : régie à la semaine (mise en avant avec un cadre rouge) -->
+          <div class="tarif mis-en-avant apparait">
+            <span class="ruban">⭐ Le plus avantageux</span>
+            <span class="etiquette">Régie</span>
+            <h3>À la semaine</h3>
+            <p class="prix">339 €<small> / semaine</small></p>
+            <p class="detail">La même chose toute la semaine, pour bien moins cher qu'à la journée.</p>
+            <button class="bouton bouton-formule" type="button" data-formule="semaine">📅 Choisir ma date</button>
+            <p class="info-paiement">🔐 Paiement avec ton compte, après la date</p>
+          </div>
+          <!-- Carte 3 : création de site, sur devis (pas de paiement direct : ouvre la fenêtre de réservation) -->
+          <div class="tarif apparait">
+            <span class="etiquette">Code</span>
+            <h3>Création de site</h3>
+            <p class="prix fourchette"><small>de</small> 799 €<small> à</small> 1 499 €</p>
+            <p class="detail">Le prix dépend de ta demande (nombre de pages, boutique, réservations…). On en parle d'abord ensemble.</p>
+            <button class="bouton" type="button" id="bouton-devis">📅 Demander un devis</button>
+            <p class="info-paiement">Sur devis, selon ton projet</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. Carte du monde : Internet n'a pas de limites -->
     <section class="monde" id="monde">
       <div class="contenu">
@@ -726,6 +808,16 @@
       const EMAIL_RESERVATION = "ton-email@exemple.com";   // l'adresse qui reçoit les demandes
       const HEURES = ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"];
       const JOURS_FERMES = [0];                              // 0 = dimanche, 6 = samedi
+
+      /* 💳 PAIEMENT STRIPE (régie)
+         👉 Crée tes 2 "liens de paiement" sur stripe.com (Catalogue de produits → Liens de paiement),
+            puis colle-les ici à la place de COLLE_ICI... (ils commencent par https://buy.stripe.com/) */
+      const FORMULES = {
+        jour:    { nom: "Régie à la journée", prix: "90 €",  lienStripe: "COLLE_ICI_TON_LIEN_STRIPE_90_EUROS" },
+        semaine: { nom: "Régie à la semaine", prix: "339 €", lienStripe: "COLLE_ICI_TON_LIEN_STRIPE_339_EUROS" },
+      };
+      let formuleChoisie = null;       // "jour", "semaine", ou null (= simple demande de rendez-vous)
+      let utilisateurConnecte = null;  // rempli par le script des comptes (plus bas) quand le client est connecté
 
       const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
                     "août", "septembre", "octobre", "novembre", "décembre"];
@@ -828,11 +920,44 @@
           resume.textContent = "Choisissez maintenant une heure.";
           boutonReserver.disabled = true;
         }
+        mettreAJourBouton();
+      }
+
+      // Le texte du bouton dépend de la formule et de la connexion
+      function mettreAJourBouton() {
+        if (!formuleChoisie) {
+          boutonReserver.textContent = "Demander ce rendez-vous";
+        } else if (utilisateurConnecte) {
+          boutonReserver.textContent = "💳 Payer " + FORMULES[formuleChoisie].prix;
+        } else {
+          boutonReserver.textContent = "🔐 Se connecter pour payer";
+        }
       }
 
       // 4) Envoi : ouvre la messagerie du client avec un email déjà rempli
       document.getElementById("formulaire").addEventListener("submit", (evenement) => {
         evenement.preventDefault(); // empêche la page de se recharger
+
+        // 💳 Régie : la date est choisie → on passe au paiement (compte obligatoire)
+        if (formuleChoisie) {
+          if (!utilisateurConnecte) {
+            confirmation.textContent = "🔐 Connecte-toi (ou crée ton compte) pour payer.";
+            document.getElementById("lien-connexion").click(); // ouvre la fenêtre Connexion
+            return;
+          }
+          const lien = FORMULES[formuleChoisie].lienStripe;
+          if (!lien.startsWith("https://")) {
+            confirmation.textContent = "⚙️ Le paiement en ligne arrive bientôt.";
+            return;
+          }
+          // La date choisie part avec le paiement : tu la retrouves dans Stripe ("ID de référence client")
+          const reference = formuleChoisie + "_" + jourChoisi.toLocaleDateString("fr-CA") + "_" + heureChoisie.replace(":", "h");
+          window.location.href = lien +
+            "?prefilled_email=" + encodeURIComponent(utilisateurConnecte.email) +
+            "&client_reference_id=" + encodeURIComponent(reference);
+          return;
+        }
+
         const nom = document.getElementById("nom").value;
         const email = document.getElementById("email").value;
         const message = document.getElementById("message").value;
@@ -867,10 +992,19 @@
       const texteService = document.getElementById("service-choisi");
       let serviceChoisi = "Non précisé";
 
-      function ouvrirFenetre(service) {
+      // formule = "jour" / "semaine" pour la régie payante, rien pour un simple rendez-vous
+      function ouvrirFenetre(service, formule) {
         serviceChoisi = service;
+        formuleChoisie = formule || null;
         texteService.textContent = service;
+        document.getElementById("titre-fenetre").textContent =
+          formuleChoisie ? "Réserver ma régie" : "Réserver un appel";
+        document.getElementById("sous-titre-fenetre").textContent = formuleChoisie
+          ? "1. Choisissez le jour de début et l'heure  →  2. Payez " + FORMULES[formuleChoisie].prix + " (compte obligatoire)."
+          : "Choisissez un jour, puis une heure : l'appel pour votre devis est gratuit.";
+        if (formuleChoisie && utilisateurConnecte) document.getElementById("email").value = utilisateurConnecte.email;
         confirmation.textContent = "";
+        mettreAJourBouton();
         fenetre.showModal(); // affiche la fenêtre par-dessus la page
       }
 
@@ -893,6 +1027,19 @@
       fenetre.addEventListener("click", (evenement) => {
         if (evenement.target === fenetre) fenetre.close();
       });
+
+      // Tarifs "Régie" : ouvre le calendrier avec la formule (le paiement vient après la date)
+      document.querySelectorAll(".bouton-formule").forEach((bouton) => {
+        bouton.addEventListener("click", () => {
+          const formule = bouton.dataset.formule;
+          ouvrirFenetre(FORMULES[formule].nom, formule);
+        });
+      });
+
+      // "Demander un devis" ouvre la fenêtre de réservation avec le bon service
+      document.getElementById("bouton-devis").addEventListener("click", () => {
+        ouvrirFenetre("Création de site (devis)");
+      });
     </script>
 
     <!-- 🔐 Bibliothèque Supabase (le "service de comptes"), chargée depuis internet -->
@@ -902,8 +1049,8 @@
     <script>
       /* ✏️ À REMPLIR : les 2 infos de ton projet Supabase (Project Settings → API)
          ⚠️ Colle uniquement la clé "anon / publishable" (publique). JAMAIS la clé "service_role" / "secret". */
-      const SUPABASE_URL = "COLLE_ICI_TON_PROJECT_URL";
-      const SUPABASE_CLE_PUBLIQUE = "COLLE_ICI_TA_CLE_ANON";
+      const SUPABASE_URL = "https://iptrgnvcdrpljdodwkgw.supabase.co";
+      const SUPABASE_CLE_PUBLIQUE = "sb_publishable_b_vZfaVdI3JkEiB7zeXc3g_KnWEUQl_";
 
       // On crée la connexion à Supabase seulement si les 2 infos sont remplies
       const supabaseConfigure = SUPABASE_URL.startsWith("https://") && typeof supabase !== "undefined";
@@ -954,6 +1101,8 @@
       // Affiche la bonne vue selon qu'on est connecté ou non
       function mettreAJourCompte(utilisateur) {
         const connecte = Boolean(utilisateur);
+        utilisateurConnecte = utilisateur;   // le calendrier s'en sert pour autoriser le paiement
+        mettreAJourBouton();
         vueFormulaire.hidden = connecte;
         vueConnecte.hidden = !connecte;
         titreCompte.textContent = connecte ? "Mon compte" : "Connexion";
