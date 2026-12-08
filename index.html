@@ -1,44 +1,1012 @@
 <!DOCTYPE html>
-<!-- Indique au navigateur que c'est une page HTML moderne (HTML5) -->
 <html lang="fr">
-  <!-- <head> : les infos "invisibles" de la page (titre de l'onglet, encodage, style) -->
   <head>
-    <!-- Permet d'afficher correctement les accents (é, è, à...) -->
     <meta charset="UTF-8" />
-    <!-- Rend la page lisible sur téléphone -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Le texte affiché dans l'onglet du navigateur -->
-    <title>Lucas</title>
+    <title>Lucas Tarlier — Développeur web novice a votre service</title>
+    <meta name="description" content="Lucas Tarlier, 26 ans, développeur web novice en France Haut de France." />
 
-    <!-- <style> : ici on écrit le CSS, qui décrit l'apparence de la page.
-         Structure d'une règle :  sélecteur { propriété: valeur; } -->
+    <!-- 🎨 LE CSS (le style) VA ICI, entre <style> et </style> -->
     <style>
-      /* "body" = toute la page */
-        background-color: #6d0d77; /* fond bleu */
-        margin: 0; /* enlève la marge par défaut du navigateur */
-        min-height: 100vh; /* la page prend toute la hauteur de l'écran */
+      /* ---------- Les couleurs du site (à changer ici, une seule fois) ---------- */
+      :root {
+        --rouge: #ff1a1a;      /* rouge vif */
+        --vert: #93c5fd;       /* vert clair */
+        --vert-fonce: #166534;
+        --texte: #1f2937;
+        --gris: #6b7280;
+        --fond: #f8faf9;
+        --blanc: #ffffff;
+      }
 
-        /* Ces 3 lignes centrent le paragraphe au milieu de l'écran */
-  display: Flex;
-           grid-template-columns: repeat(3, 1fr);
-           gap: 20px;
-           max-width: 900px;
-        justify-content: center; /* centre horizontalement */
-        align-items: center; /* centre verticalement */ align-items: center; /* ... */
-        color: #dc2626; /* texte Violet*/
-        background-color: green; /* encadré blanc pour que le rouge ressorte sur le bleu */
-        font-family: Arial, sans-serif; /* police d'écriture */
-        font-size: 28px; /* taille du texte */
-        padding: 24px 32px; /* espace intérieur : haut/bas puis gauche/droite */
-        border: 4px solid #7414c8; /* bordure rouge */
-        border-radius: 12px; /* coins arrondis */
-      
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        color: var(--texte);
+        background: var(--fond);
+        line-height: 1.6;
+      }
+
+      img { max-width: 100%; display: block; }
+
+      /* ---------- Barre du haut (menu) ---------- */
+      .menu {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 10;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 6vw;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+      }
+      .logo { font-weight: 800; font-size: 20px; color: var(--texte); text-decoration: none; }
+      .logo span { color: var(--rouge); }
+      .menu nav a {
+        margin-left: 22px;
+        color: var(--texte);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .menu nav a:hover { color: var(--rouge); }
+
+      /* ---------- Grande image d'accueil ---------- */
+      .accueil {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 120px 6vw 80px;
+        color: var(--blanc);
+        /* La photo + un voile sombre par-dessus pour lire le texte */
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.65)),
+          url("images/photo-0.jpg") center / cover no-repeat;
+      }
+      .accueil .badge {
+        background: var(--vert);
+        color: var(--vert-fonce);
+        font-weight: 700;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-size: 14px;
+      }
+      .accueil h1 {
+        font-size: clamp(40px, 8vw, 80px);
+        margin: 18px 0 8px;
+        line-height: 1.1;
+      }
+      .accueil h1 span { color: var(--rouge); }
+      .accueil p { font-size: clamp(17px, 2.4vw, 22px); max-width: 640px; opacity: 0.92; }
+
+      .bouton {
+        display: inline-block;
+        margin-top: 26px;
+        padding: 14px 30px;
+        background: var(--rouge);
+        color: var(--blanc);
+        font-weight: 700;
+        text-decoration: none;
+        border-radius: 999px;
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .bouton:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(255, 26, 26, 0.4); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 90px 6vw; }
+      .contenu { max-width: 1100px; margin: 0 auto; }
+
+      .titre-section { text-align: center; margin-bottom: 48px; }
+      .titre-section h2 { font-size: clamp(28px, 4vw, 40px); margin: 0; }
+      .titre-section h2::after {
+        content: "";
+        display: block;
+        width: 60px; height: 5px;
+        margin: 14px auto 0;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--rouge), var(--vert));
+      }
+      .titre-section p { color: var(--gris); margin-top: 14px; }
+
+      /* ---------- Découvrir (3 photos + paragraphe) ---------- */
+      .paragraphe {
+        max-width: 720px;
+        margin: 0 auto 40px;
+        text-align: center;
+        font-size: 18px;
+        color: var(--gris);
+      }
+      .trio {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); /* 3 colonnes = 3 photos côte à côte */
+        gap: 20px;
+      }
+      .trio img {
+        width: 100%;
+        aspect-ratio: 4 / 5;   /* photos en hauteur */
+        object-fit: cover;     /* remplit le cadre sans déformer */
+        border-radius: 18px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+        transition: transform 0.4s;
+      }
+      .trio img:hover { transform: translateY(-6px) rotate(-1deg); }
+
+      /* ---------- À propos ---------- */
+      .apropos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .apropos img { border-radius: 20px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); }
+      .apropos .citation {
+        font-size: 22px;
+        font-weight: 600;
+        border-left: 5px solid var(--rouge);
+        padding-left: 20px;
+        margin: 0 0 20px;
+      }
+      .chiffres { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+      .chiffre {
+        background: var(--blanc);
+        border-radius: 14px;
+        padding: 14px 20px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      }
+      .chiffre strong { display: block; font-size: 26px; color: var(--rouge); }
+      .chiffre span { color: var(--gris); font-size: 14px; }
+
+      /* ---------- Catégories (cartes) ---------- */
+      .fond-vert { background: linear-gradient(180deg, #ecfdf3, var(--fond)); }
+      .cartes {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+      .carte {
+        background: var(--blanc);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+        transition: transform 0.3s, box-shadow 0.3s;
+      }
+      .carte:hover { transform: translateY(-8px); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.12); }
+      .carte .image { overflow: hidden; aspect-ratio: 3 / 2; }
+      .carte img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+      .carte:hover img { transform: scale(1.08); }
+      .carte .texte { padding: 22px 24px 26px; }
+      .etiquette {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--vert-fonce);
+        background: var(--vert);
+        padding: 4px 10px;
+        border-radius: 6px;
+      }
+      .carte h3 { margin: 12px 0 6px; font-size: 22px; }
+      .carte p { margin: 0; color: var(--gris); }
+
+      /* ---------- Carte du monde ---------- */
+      .monde { background: linear-gradient(180deg, #0f172a, var(--texte)); }
+      .monde .titre-section h2 { color: var(--blanc); }
+      .monde .titre-section p { color: #cbd5e1; }
+
+      /* Le cadre de la carte : même forme que la carte (2 de large pour 1 de haut) */
+      .carte-monde {
+        position: relative;
+        aspect-ratio: 2 / 1;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .carte-monde img { width: 100%; height: 100%; opacity: 0.35; }
+
+      /* Les lignes qui relient Paris au reste du monde */
+      .liaisons { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .liaisons path {
+        fill: none;
+        stroke: var(--vert);
+        stroke-width: 1.5px;
+        stroke-dasharray: 6 6;
+        animation: defiler 1.5s linear infinite;
+      }
+      @keyframes defiler { to { stroke-dashoffset: -12; } }
+
+      /* Les points des villes : left = longitude, top = latitude (en %) */
+      .point {
+        position: absolute;
+        width: 12px; height: 12px;
+        margin: -6px 0 0 -6px;          /* centre le point sur la ville */
+        border-radius: 50%;
+        background: var(--vert);
+      }
+      .point::after {                   /* l'onde qui "pulse" autour du point */
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: inherit;
+        animation: pulser 2s ease-out infinite;
+      }
+      @keyframes pulser { to { transform: scale(3.5); opacity: 0; } }
+      .point.maison { background: var(--rouge); width: 16px; height: 16px; margin: -8px 0 0 -8px; }
+      .point span {
+        position: absolute;
+        left: 18px; top: -5px;
+        white-space: nowrap;
+        color: var(--blanc);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      /* Les 3 chiffres sous la carte */
+      .chiffres-monde {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 40px;
+      }
+      .chiffres-monde div {
+        min-width: 160px;
+        padding: 16px 22px;
+        text-align: center;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: #cbd5e1;
+      }
+      .chiffres-monde strong { display: block; font-size: 26px; color: var(--blanc); }
+
+      /* ---------- Pied de page ---------- */
+      footer {
+        background: var(--texte);
+        color: #d1d5db;
+        text-align: center;
+        padding: 40px 6vw;
+        font-size: 14px;
+      }
+      footer a { color: var(--vert); }
+      footer .nom { color: var(--blanc); font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+
+      /* ---------- Fenêtre de réservation (s'ouvre par-dessus la page) ---------- */
+      .fenetre {
+        width: min(960px, 94vw);
+        max-height: 92vh;
+        padding: 28px;
+        border: none;
+        border-radius: 24px;
+        background: var(--fond);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+      }
+      .fenetre::backdrop { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); } /* le fond assombri */
+      .fenetre-entete { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 22px; }
+      .fenetre-entete h2 { margin: 0 0 6px; font-size: 28px; }
+      .fenetre-entete p { margin: 0; color: var(--gris); }
+      .fenetre-entete strong { color: var(--rouge); }
+      .fermer {
+        flex-shrink: 0;
+        width: 44px; height: 44px;
+        border: none;
+        border-radius: 50%;
+        background: var(--blanc);
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+      }
+      .fermer:hover { background: var(--rouge); color: var(--blanc); }
+
+      /* Les cartes deviennent cliquables */
+      .carte { cursor: pointer; }
+      .carte:focus-visible { outline: 3px solid var(--rouge); outline-offset: 4px; }
+      .lien-reserver { display: inline-block; margin-top: 14px; color: var(--rouge); font-weight: 700; }
+
+      /* ---------- Connexion / compte ---------- */
+      .menu nav a.bouton-connexion {
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: var(--rouge);
+        color: var(--blanc);
+      }
+      .menu nav a.bouton-connexion:hover { color: var(--blanc); opacity: 0.85; }
+      .fenetre-petite { width: min(460px, 94vw); }
+      .onglets { display: flex; gap: 6px; padding: 5px; margin-bottom: 8px; border-radius: 12px; background: #e5e7eb; }
+      .onglets button {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 9px;
+        background: transparent;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .onglets button.actif { background: var(--blanc); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+      .message-compte { min-height: 1.4em; margin: 14px 0 0; font-weight: 600; }
+      .message-compte.erreur { color: var(--rouge); }
+      .message-compte.ok { color: var(--vert-fonce); }
+      .vue-connecte { text-align: center; }
+      .vue-connecte .bouton { border: none; cursor: pointer; font-size: 16px; }
+
+      /* ---------- Réservation (calendrier + heures + formulaire) ---------- */
+      .reservation {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* à gauche le calendrier, à droite les heures */
+        gap: 28px;
+        align-items: start;
+      }
+      .boite {
+        background: var(--blanc);
+        border-radius: 20px;
+        padding: 26px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+      }
+      .boite h3 { margin: 0 0 16px; font-size: 20px; }
+
+      /* En-tête du calendrier : ‹  décembre 2026  › */
+      .cal-entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+      .cal-entete h3 { margin: 0; text-transform: capitalize; }
+      .cal-fleche {
+        width: 40px; height: 40px;
+        border: none;
+        border-radius: 50%;
+        background: var(--fond);
+        font-size: 20px;
+        cursor: pointer;
+      }
+      .cal-fleche:hover:not(:disabled) { background: var(--vert); }
+      .cal-fleche:disabled { opacity: 0.3; cursor: default; }
+
+      /* La grille des jours : 7 colonnes = 7 jours de la semaine */
+      .cal-semaine, .cal-jours {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        text-align: center;
+      }
+      .cal-semaine span { font-size: 13px; font-weight: 700; color: var(--gris); padding-bottom: 6px; }
+      .cal-jours button {
+        aspect-ratio: 1 / 1;
+        border: none;
+        border-radius: 10px;
+        background: var(--fond);
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--texte);
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
+      }
+      .cal-jours button:hover:not(:disabled) { background: var(--vert); transform: scale(1.08); }
+      .cal-jours button:disabled { background: transparent; color: #cbd5e1; cursor: default; }
+      .cal-jours button.choisi { background: var(--rouge); color: var(--blanc); }
+
+      /* Les boutons d'heures (9:00, 10:00…) */
+      .heures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+      .heures button {
+        padding: 10px 0;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        background: var(--blanc);
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s;
+      }
+      .heures button:hover:not(:disabled) { border-color: var(--rouge); }
+      .heures button:disabled { color: #cbd5e1; text-decoration: line-through; cursor: default; }
+      .heures button.choisi { background: var(--rouge); border-color: var(--rouge); color: var(--blanc); }
+      .indication { color: var(--gris); margin: 0 0 22px; }
+
+      /* Le formulaire (nom, email, message) */
+      .formulaire label { display: block; font-weight: 600; font-size: 14px; margin: 12px 0 6px; }
+      .formulaire input, .formulaire textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        font: inherit;
+      }
+      .formulaire input:focus, .formulaire textarea:focus { outline: none; border-color: var(--vert); }
+      .resume {
+        margin: 18px 0 0;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: var(--fond);
+        font-weight: 600;
+      }
+      .formulaire .bouton { border: none; cursor: pointer; font-size: 16px; width: 100%; }
+      .formulaire .bouton:disabled { opacity: 0.4; cursor: default; transform: none; box-shadow: none; }
+      .confirmation { color: var(--vert-fonce); font-weight: 600; }
+
+      /* ---------- Animation : les blocs apparaissent quand on descend ---------- */
+      .apparait { opacity: 0; transform: translateY(30px); transition: opacity 0.8s, transform 0.8s; }
+      .apparait.visible { opacity: 1; transform: none; }
+
+      /* Si la personne préfère moins d'animations (réglage de son ordinateur) */
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .apparait { opacity: 1; transform: none; transition: none; }
+        * { transition: none !important; }
+        .point::after, .liaisons path { animation: none; }
+      }
+
+      /* ---------- Version téléphone (écran étroit) ---------- */
+      @media (max-width: 800px) {
+        .menu nav a { margin-left: 14px; font-size: 14px; }
+        .apropos { grid-template-columns: 1fr; }
+        .cartes { grid-template-columns: 1fr; }
+        .trio { grid-template-columns: 1fr; }
+        .reservation { grid-template-columns: 1fr; }
+        .trio img { aspect-ratio: 3 / 2; }
+        .point:not(.maison) span { display: none; }   /* sur téléphone : seul "Paris" reste écrit */
+        section { padding: 70px 6vw; }
+      }
+      @media (max-width: 480px) {
+        .menu nav a:first-child { display: none; }
+        .menu nav a:nth-child(2),
+        .menu nav a:nth-child(3) { display: none; }   /* cache aussi "Catégories" et "Monde" : pas assez de place */
+        .menu nav a { margin-left: 12px; }
+        .menu nav a.bouton-connexion { padding: 7px 14px; }
+        .logo { font-size: 17px; white-space: nowrap; }   /* "ICE CUBE." reste sur une seule ligne */
+      }
     </style>
   </head>
 
-  <!-- <body> : tout ce qui est visible sur la page -->
+  <!-- 📝 LE CONTENU VISIBLE VA ICI, entre <body> et </body> -->
   <body>
-    <!-- <p> = un paragraphe -->
-    <p>Je m'appelle LuCas. J'ai 26 ans. J'habite en France et Je travail comme développeur en tant que Novice.</p>
+    <!-- Barre du haut -->
+    <header class="menu">
+      <a class="logo" href="#accueil">ICE CUBE<span>.</span></a>
+      <nav>
+        <a href="#apropos">À propos</a>
+        <a href="#categories">Catégories</a>
+        <a href="#monde">Monde</a>
+        <a href="#categories" id="lien-reserver">Réserver</a>
+        <!-- Bouton Connexion : ouvre la fenêtre "compte" (devient "Mon compte" une fois connecté) -->
+        <a href="#" class="bouton-connexion" id="lien-connexion">Connexion</a>
+      </nav>
+    </header>
+
+    <!-- 1. Accueil -->
+    <section class="accueil" id="accueil">
+      <span class="badge">👋 Bienvenue sur mon site</span>
+      <h1>Lucas <span>Tarlier</span></h1>
+      <p>Développeur web novice, 26 ans, basé en France. J'apprends à coder un peu plus chaque jour.</p>
+      <!-- href="#decouvrir" = quand on clique, on saute à la section qui a id="decouvrir" -->
+      <a class="bouton" href="#decouvrir">Découvrir</a>
+    </section>
+
+    <!-- 2. Découvrir : 3 photos + 1 paragraphe (c'est ici qu'arrive le bouton) -->
+    <section id="decouvrir">
+      <div class="contenu">
+        <!-- Le titre et le paragraphe -->
+        <div class="titre-section apparait">
+          <h2>Découvrir mon univers</h2>
+        </div>
+        <p class="paragraphe apparait">
+          Bienvenu sur le site, cela vous permets de reserver une date avec une heure pour un devis pour la creation de votre site internet, ci dessous se trouve un calendrier pour reserver un appel pour un devis gratuit
+        </p>
+
+        <!-- Les 3 photos : une balise <img> = une photo -->
+        <div class="trio">
+          <img class="apparait" src="images/photo-3.jpg" alt="Une personne regarde son téléphone devant un ordinateur portable" loading="lazy" />
+          <img class="apparait" src="images/photo-39.jpg" alt="Un tourne-disque en train de jouer un vinyle" loading="lazy" />
+          <img class="apparait" src="images/photo-33.jpg" alt="Coucher de soleil sur un champ d'herbes hautes" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 📅 RÉSERVATION : une FENÊTRE (dialog) cachée, qui s'ouvre quand on clique sur une carte -->
+    <dialog class="fenetre" id="fenetre-reservation">
+        <div class="fenetre-entete">
+          <div>
+            <h2>Réserver un appel</h2>
+            <p>Service choisi : <strong id="service-choisi">—</strong></p>
+            <p>Choisissez un jour, puis une heure : l'appel pour votre devis est gratuit.</p>
+          </div>
+          <button class="fermer" id="fermer-fenetre" type="button" aria-label="Fermer">✕</button>
+        </div>
+
+        <div class="reservation">
+          <!-- À GAUCHE : le calendrier (les jours sont créés par le script en bas de page) -->
+          <div class="boite">
+            <div class="cal-entete">
+              <button class="cal-fleche" id="mois-precedent" type="button" aria-label="Mois précédent">‹</button>
+              <h3 id="titre-mois">Mois</h3>
+              <button class="cal-fleche" id="mois-suivant" type="button" aria-label="Mois suivant">›</button>
+            </div>
+            <div class="cal-semaine">
+              <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+            </div>
+            <div class="cal-jours" id="jours"></div>
+          </div>
+
+          <!-- À DROITE : les heures + le formulaire -->
+          <div class="boite">
+            <h3 id="titre-heures">Choisissez un jour</h3>
+            <p class="indication" id="indication">👈 Cliquez sur une date dans le calendrier.</p>
+            <div class="heures" id="heures"></div>
+
+            <form class="formulaire" id="formulaire">
+              <label for="nom">Votre nom</label>
+              <input id="nom" type="text" required placeholder="Jean Dupont" />
+
+              <label for="email">Votre email</label>
+              <input id="email" type="email" required placeholder="jean@exemple.fr" />
+
+              <label for="message">Votre projet (facultatif)</label>
+              <textarea id="message" rows="3" placeholder="Ex : un site vitrine pour mon restaurant"></textarea>
+
+              <p class="resume" id="resume">Aucun créneau choisi pour l'instant.</p>
+              <button class="bouton" id="bouton-reserver" type="submit" disabled>Demander ce rendez-vous</button>
+              <p class="confirmation" id="confirmation"></p>
+            </form>
+          </div>
+        </div>
+    </dialog>
+
+    <!-- 🔐 COMPTE : fenêtre "Se connecter / Créer un compte" (reliée à Supabase, voir script en bas) -->
+    <dialog class="fenetre fenetre-petite" id="fenetre-compte">
+      <div class="fenetre-entete">
+        <h2 id="titre-compte">Connexion</h2>
+        <button class="fermer" id="fermer-compte" type="button" aria-label="Fermer">✕</button>
+      </div>
+
+      <!-- Vue 1 : pas connecté → formulaire -->
+      <div id="vue-formulaire">
+        <div class="onglets">
+          <button type="button" class="actif" id="onglet-connexion">Se connecter</button>
+          <button type="button" id="onglet-inscription">Créer un compte</button>
+        </div>
+        <form class="formulaire" id="form-compte">
+          <label for="compte-email">Email</label>
+          <input id="compte-email" type="email" required autocomplete="email" placeholder="jean@exemple.fr" />
+
+          <label for="compte-mdp">Mot de passe</label>
+          <input id="compte-mdp" type="password" required minlength="6" autocomplete="current-password" placeholder="6 caractères minimum" />
+
+          <p class="message-compte" id="message-compte"></p>
+          <button class="bouton" id="bouton-compte" type="submit">Se connecter</button>
+        </form>
+      </div>
+
+      <!-- Vue 2 : connecté → bienvenue + déconnexion -->
+      <div class="vue-connecte" id="vue-connecte" hidden>
+        <p>👋 Vous êtes connecté avec</p>
+        <p><strong id="email-connecte"></strong></p>
+        <button class="bouton" id="bouton-deconnexion" type="button">Se déconnecter</button>
+      </div>
+    </dialog>
+
+    <!-- 3. À propos -->
+    <section id="apropos">
+      <div class="contenu">
+        <div class="titre-section apparait">
+          <h2>À propos de moi</h2>
+        </div>
+        <div class="apropos">
+          <img class="apparait" src="images/capture-vercel.jpg" alt="Mon tableau de bord Vercel, où mon site est publié" loading="lazy" />
+          <div class="apparait">
+            <p class="citation">Développeur web spécialisé dans l'univers Twitch, je vous accompagne dans la création de sites web et la gestion de vos régies pour rendre vos streams plus professionnels. Vous avez le contenu, je m'occupe de la technique !</p>
+            <p></p>
+            <div class="chiffres">
+              <div class="chiffre"><strong>26</strong><span>ans</span></div>
+              <div class="chiffre"><strong>🇫🇷/🇺🇸</strong><span>France</span></div>
+              <div class="chiffre"><strong>17</strong><span>sites en ligne</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Catégories -->
+    <section class="fond-vert" id="categories">
+      <div class="contenu">
+        <div class="titre-section apparait">
+          <h2>Ce que je peux t'apporter en physique ou a distance, dans les deux cas tu es gagnant</h2>
+          <p>⬇️ Ce que Lucas te proposes ⬇️.</p>
+        </div>
+        <div class="cartes">
+          <!-- data-service = le nom du service envoyé dans la fenêtre de réservation -->
+          <article class="carte apparait" data-service="Développement web" tabindex="0">
+            <div class="image"><img src="images/site-web.jpg" alt="Bureau avec ordinateur, carnet et magazine de design" loading="lazy" /></div>
+            <div class="texte">
+              <span class="etiquette">Code</span>
+              <h3>Développement web</h3>
+              <p>Tu as une entreprise ou une associations qui a besoin d'un site internet</p>
+              <span class="lien-reserver">📅 Réserver un appel →</span>
+            </div>
+          </article>
+          <article class="carte apparait" data-service="Son &amp; streaming" tabindex="0">
+            <div class="image"><img src="images/streaming.jpg" alt="Un streamer devant son ordinateur avec casque et éclairage" loading="lazy" /></div>
+            <div class="texte">
+              <span class="etiquette">Audio</span>
+              <h3>Son &amp; streaming</h3>
+              <p>Tu es streamer et tu as besoin d'une instalation complete (logiciels-materiels sonores ...) .</p>
+              <span class="lien-reserver">📅 Réserver un appel →</span>
+            </div>
+          </article>
+          <article class="carte apparait" data-service="Montage vidéo" tabindex="0">
+            <div class="image"><img src="images/montage-video.jpg" alt="Un monteur vidéo devant ses écrans" loading="lazy" /></div>
+            <div class="texte">
+              <span class="etiquette">Vidéo</span>
+              <h3>Montage vidéo</h3>
+              <p>Tu as besoin d'un monteur video pour tes videos YOUTUBE et tes best of Twitch ? .</p>
+              <span class="lien-reserver">📅 Réserver un appel →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Carte du monde : Internet n'a pas de limites -->
+    <section class="monde" id="monde">
+      <div class="contenu">
+        <div class="titre-section apparait">
+          <h2>Internet n'a pas de limites</h2>
+          <p>Où que vous soyez dans le monde, je peux créer votre site : tout se fait à distance.</p>
+        </div>
+
+        <div class="carte-monde apparait">
+          <!-- La carte (image) -->
+          <img src="images/carte-monde.svg" alt="Carte du monde" loading="lazy" />
+
+          <!-- Les lignes animées : chaque <path> part de Paris (182,41) vers une ville -->
+          <svg class="liaisons" viewBox="0 0 360 180" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M182 41 Q144 12 106 45" />   <!-- Montréal -->
+            <path d="M182 41 Q122 10 62 56" />    <!-- Los Angeles -->
+            <path d="M182 41 Q150 72 133 114" />  <!-- São Paulo -->
+            <path d="M182 41 Q205 75 208 116" />  <!-- Johannesburg -->
+            <path d="M182 41 Q210 30 235 65" />   <!-- Dubaï -->
+            <path d="M182 41 Q251 5 320 54" />    <!-- Tokyo -->
+            <path d="M182 41 Q270 40 331 124" />  <!-- Sydney -->
+          </svg>
+
+          <!-- Les points des villes (left = longitude, top = latitude) -->
+          <div class="point maison" style="left: 50.6%; top: 22.9%"><span>Paris</span></div>
+          <div class="point" style="left: 29.6%; top: 24.7%"><span>Montréal</span></div>
+          <div class="point" style="left: 17.2%; top: 31.1%"><span>Los Angeles</span></div>
+          <div class="point" style="left: 37.0%; top: 63.1%"><span>São Paulo</span></div>
+          <div class="point" style="left: 57.8%; top: 64.6%"><span>Johannesburg</span></div>
+          <div class="point" style="left: 65.4%; top: 36.0%"><span>Dubaï</span></div>
+          <div class="point" style="left: 88.8%; top: 30.2%"><span>Tokyo</span></div>
+          <div class="point" style="left: 92.0%; top: 68.8%"><span>Sydney</span></div>
+        </div>
+
+        <!-- 3 chiffres sous la carte -->
+        <div class="chiffres-monde apparait">
+          <div><strong>🌍 195</strong>pays connectés</div>
+          <div><strong>🕐 24h/24</strong>votre site est en ligne</div>
+          <div><strong>⚡ 0</strong>frontière</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pied de page -->
+    <footer>
+      <div class="nom">Lucas Tarlier</div>
+      <p>© 2026 — Site fait Lucas
+        , publié sur icecube.site</p>
+      <p>
+        Photos gratuites via Unsplash :
+            <a href="https://unsplash.com/photos/yC-Yzbqy7PY">Alejandro Escamilla</a>,
+        <a href="https://unsplash.com/photos/nJdwUHmaY8A">Aleks Dorohovich</a>,
+        <a href="https://unsplash.com/photos/tCICLJ5ktBE">Vadim Sherbakov</a>,
+        <a href="https://unsplash.com/photos/KR2mdHJ5qMg">Luke Chesser</a>
+      </p>
+      <p>Carte du monde : <a href="https://www.naturalearthdata.com/">Natural Earth</a> (domaine public)</p>
+    </footer>
+
+    <!-- ⚙️ Petit script : fait apparaître les blocs quand on descend dans la page -->
+    <script>
+      const blocs = document.querySelectorAll(".apparait");
+      const observateur = new IntersectionObserver((entrees) => {
+        entrees.forEach((entree) => {
+          if (entree.isIntersecting) {
+            entree.target.classList.add("visible");
+            observateur.unobserve(entree.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      blocs.forEach((bloc) => observateur.observe(bloc));
+    </script>
+
+    <!-- 📅 Script du calendrier de réservation -->
+    <script>
+      /* ✏️ RÉGLAGES : tu peux changer ces 3 lignes */
+      const EMAIL_RESERVATION = "ton-email@exemple.com";   // l'adresse qui reçoit les demandes
+      const HEURES = ["09:00", "10:00", "11:00", "14:00", "15:00", "16:00", "17:00"];
+      const JOURS_FERMES = [0];                              // 0 = dimanche, 6 = samedi
+
+      const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+                    "août", "septembre", "octobre", "novembre", "décembre"];
+
+      // On récupère les éléments de la page grâce à leur id="..."
+      const zoneJours = document.getElementById("jours");
+      const zoneHeures = document.getElementById("heures");
+      const titreMois = document.getElementById("titre-mois");
+      const titreHeures = document.getElementById("titre-heures");
+      const indication = document.getElementById("indication");
+      const resume = document.getElementById("resume");
+      const boutonReserver = document.getElementById("bouton-reserver");
+      const boutonPrecedent = document.getElementById("mois-precedent");
+      const confirmation = document.getElementById("confirmation");
+
+      const aujourdhui = new Date();
+      aujourdhui.setHours(0, 0, 0, 0);
+
+      let moisAffiche = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), 1);
+      let jourChoisi = null;
+      let heureChoisie = null;
+
+      // Écrit une date en français : "mardi 8 décembre"
+      function dateEnFrancais(date) {
+        return date.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+      }
+
+      // 1) Dessine les jours du mois
+      function afficherCalendrier() {
+        const annee = moisAffiche.getFullYear();
+        const mois = moisAffiche.getMonth();
+        titreMois.textContent = MOIS[mois] + " " + annee;
+        zoneJours.innerHTML = "";
+
+        // Cases vides avant le 1er du mois (la semaine commence le lundi)
+        const premierJour = new Date(annee, mois, 1).getDay();
+        const casesVides = (premierJour + 6) % 7;
+        for (let i = 0; i < casesVides; i++) {
+          zoneJours.appendChild(document.createElement("span"));
+        }
+
+        // Un bouton par jour
+        const nombreDeJours = new Date(annee, mois + 1, 0).getDate();
+        for (let jour = 1; jour <= nombreDeJours; jour++) {
+          const date = new Date(annee, mois, jour);
+          const bouton = document.createElement("button");
+          bouton.type = "button";
+          bouton.textContent = jour;
+          // Jours passés et jours fermés : on ne peut pas cliquer
+          bouton.disabled = date < aujourdhui || JOURS_FERMES.includes(date.getDay());
+          if (jourChoisi && date.getTime() === jourChoisi.getTime()) bouton.classList.add("choisi");
+          bouton.addEventListener("click", () => {
+            jourChoisi = date;
+            heureChoisie = null;
+            afficherCalendrier();
+            afficherHeures();
+            mettreAJourResume();
+          });
+          zoneJours.appendChild(bouton);
+        }
+
+        // On ne peut pas revenir avant le mois actuel
+        boutonPrecedent.disabled =
+          annee === aujourdhui.getFullYear() && mois === aujourdhui.getMonth();
+      }
+
+      // 2) Affiche les heures du jour choisi
+      function afficherHeures() {
+        titreHeures.textContent = "Créneaux du " + dateEnFrancais(jourChoisi);
+        indication.textContent = "Cliquez sur une heure.";
+        zoneHeures.innerHTML = "";
+        const maintenant = new Date();
+
+        HEURES.forEach((heure) => {
+          const bouton = document.createElement("button");
+          bouton.type = "button";
+          bouton.textContent = heure;
+          // Si c'est aujourd'hui, les heures déjà passées sont barrées
+          const [h, m] = heure.split(":");
+          const debut = new Date(jourChoisi);
+          debut.setHours(h, m);
+          bouton.disabled = debut < maintenant;
+          if (heure === heureChoisie) bouton.classList.add("choisi");
+          bouton.addEventListener("click", () => {
+            heureChoisie = heure;
+            afficherHeures();
+            mettreAJourResume();
+          });
+          zoneHeures.appendChild(bouton);
+        });
+      }
+
+      // 3) Écrit le récapitulatif et active le bouton
+      function mettreAJourResume() {
+        confirmation.textContent = "";
+        if (jourChoisi && heureChoisie) {
+          resume.textContent = "📅 " + dateEnFrancais(jourChoisi) + " à " + heureChoisie;
+          boutonReserver.disabled = false;
+        } else {
+          resume.textContent = "Choisissez maintenant une heure.";
+          boutonReserver.disabled = true;
+        }
+      }
+
+      // 4) Envoi : ouvre la messagerie du client avec un email déjà rempli
+      document.getElementById("formulaire").addEventListener("submit", (evenement) => {
+        evenement.preventDefault(); // empêche la page de se recharger
+        const nom = document.getElementById("nom").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+        const creneau = dateEnFrancais(jourChoisi) + " à " + heureChoisie;
+
+        const sujet = "Demande de rendez-vous (" + serviceChoisi + ") : " + creneau;
+        const corps =
+          "Bonjour Lucas,\n\nJe souhaite réserver un appel pour un devis.\n\n" +
+          "Service : " + serviceChoisi + "\n" +
+          "Créneau : " + creneau + "\nNom : " + nom + "\nEmail : " + email +
+          "\nProjet : " + (message || "—") + "\n\nMerci !";
+
+        window.location.href = "mailto:" + EMAIL_RESERVATION +
+          "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps);
+        confirmation.textContent = "✅ Votre messagerie s'ouvre : il ne reste qu'à envoyer l'email.";
+      });
+
+      // Flèches ‹ et › pour changer de mois
+      boutonPrecedent.addEventListener("click", () => {
+        moisAffiche.setMonth(moisAffiche.getMonth() - 1);
+        afficherCalendrier();
+      });
+      document.getElementById("mois-suivant").addEventListener("click", () => {
+        moisAffiche.setMonth(moisAffiche.getMonth() + 1);
+        afficherCalendrier();
+      });
+
+      afficherCalendrier(); // premier affichage au chargement de la page
+
+      /* 🪟 OUVRIR / FERMER LA FENÊTRE DE RÉSERVATION */
+      const fenetre = document.getElementById("fenetre-reservation");
+      const texteService = document.getElementById("service-choisi");
+      let serviceChoisi = "Non précisé";
+
+      function ouvrirFenetre(service) {
+        serviceChoisi = service;
+        texteService.textContent = service;
+        confirmation.textContent = "";
+        fenetre.showModal(); // affiche la fenêtre par-dessus la page
+      }
+
+      // Un clic (ou la touche Entrée) sur une carte ouvre la fenêtre avec le bon service
+      document.querySelectorAll(".carte").forEach((carte) => {
+        carte.addEventListener("click", () => ouvrirFenetre(carte.dataset.service));
+        carte.addEventListener("keydown", (evenement) => {
+          if (evenement.key === "Enter") ouvrirFenetre(carte.dataset.service);
+        });
+      });
+
+      // Le lien "Réserver" du menu ouvre aussi la fenêtre
+      document.getElementById("lien-reserver").addEventListener("click", (evenement) => {
+        evenement.preventDefault();
+        ouvrirFenetre("Non précisé");
+      });
+
+      // Fermer : bouton ✕, ou clic sur le fond sombre autour (la touche Échap marche toute seule)
+      document.getElementById("fermer-fenetre").addEventListener("click", () => fenetre.close());
+      fenetre.addEventListener("click", (evenement) => {
+        if (evenement.target === fenetre) fenetre.close();
+      });
+    </script>
+
+    <!-- 🔐 Bibliothèque Supabase (le "service de comptes"), chargée depuis internet -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- 🔐 Script des comptes : inscription, connexion, déconnexion -->
+    <script>
+      /* ✏️ À REMPLIR : les 2 infos de ton projet Supabase (Project Settings → API)
+         ⚠️ Colle uniquement la clé "anon / publishable" (publique). JAMAIS la clé "service_role" / "secret". */
+      const SUPABASE_URL = "COLLE_ICI_TON_PROJECT_URL";
+      const SUPABASE_CLE_PUBLIQUE = "COLLE_ICI_TA_CLE_ANON";
+
+      // On crée la connexion à Supabase seulement si les 2 infos sont remplies
+      const supabaseConfigure = SUPABASE_URL.startsWith("https://") && typeof supabase !== "undefined";
+      const client = supabaseConfigure ? supabase.createClient(SUPABASE_URL, SUPABASE_CLE_PUBLIQUE) : null;
+
+      // Les éléments de la fenêtre
+      const fenetreCompte = document.getElementById("fenetre-compte");
+      const lienConnexion = document.getElementById("lien-connexion");
+      const titreCompte = document.getElementById("titre-compte");
+      const vueFormulaire = document.getElementById("vue-formulaire");
+      const vueConnecte = document.getElementById("vue-connecte");
+      const ongletConnexion = document.getElementById("onglet-connexion");
+      const ongletInscription = document.getElementById("onglet-inscription");
+      const boutonCompte = document.getElementById("bouton-compte");
+      const messageCompte = document.getElementById("message-compte");
+      const champMdp = document.getElementById("compte-mdp");
+
+      let mode = "connexion"; // "connexion" ou "inscription"
+
+      function afficherMessage(texte, type) {
+        messageCompte.textContent = texte;
+        messageCompte.className = "message-compte " + (type || "");
+      }
+
+      // Traduit les erreurs de Supabase (en anglais) en français
+      function erreurEnFrancais(erreur) {
+        const m = erreur.message || "";
+        if (m.includes("Invalid login credentials")) return "Email ou mot de passe incorrect.";
+        if (m.includes("Email not confirmed")) return "Confirmez d'abord votre email (regardez votre boîte mail).";
+        if (m.includes("already registered")) return "Un compte existe déjà avec cet email.";
+        if (m.includes("Password should be")) return "Le mot de passe doit faire au moins 6 caractères.";
+        if (m.includes("rate limit")) return "Trop d'essais : réessayez dans quelques minutes.";
+        return "Erreur : " + m;
+      }
+
+      // Passe de l'onglet "Se connecter" à "Créer un compte" (et inversement)
+      function changerMode(nouveauMode) {
+        mode = nouveauMode;
+        ongletConnexion.classList.toggle("actif", mode === "connexion");
+        ongletInscription.classList.toggle("actif", mode === "inscription");
+        boutonCompte.textContent = mode === "connexion" ? "Se connecter" : "Créer mon compte";
+        champMdp.autocomplete = mode === "connexion" ? "current-password" : "new-password";
+        afficherMessage("");
+      }
+      ongletConnexion.addEventListener("click", () => changerMode("connexion"));
+      ongletInscription.addEventListener("click", () => changerMode("inscription"));
+
+      // Affiche la bonne vue selon qu'on est connecté ou non
+      function mettreAJourCompte(utilisateur) {
+        const connecte = Boolean(utilisateur);
+        vueFormulaire.hidden = connecte;
+        vueConnecte.hidden = !connecte;
+        titreCompte.textContent = connecte ? "Mon compte" : "Connexion";
+        lienConnexion.textContent = connecte ? "Mon compte" : "Connexion";
+        if (connecte) document.getElementById("email-connecte").textContent = utilisateur.email;
+      }
+
+      // Ouvrir / fermer la fenêtre
+      lienConnexion.addEventListener("click", (evenement) => {
+        evenement.preventDefault();
+        if (!client) afficherMessage("⚙️ La connexion n'est pas encore configurée.", "erreur");
+        fenetreCompte.showModal();
+      });
+      document.getElementById("fermer-compte").addEventListener("click", () => fenetreCompte.close());
+      fenetreCompte.addEventListener("click", (evenement) => {
+        if (evenement.target === fenetreCompte) fenetreCompte.close();
+      });
+
+      // Envoi du formulaire : inscription ou connexion
+      document.getElementById("form-compte").addEventListener("submit", async (evenement) => {
+        evenement.preventDefault();
+        if (!client) {
+          afficherMessage("⚙️ La connexion n'est pas encore configurée.", "erreur");
+          return;
+        }
+        const email = document.getElementById("compte-email").value;
+        const motDePasse = champMdp.value;
+        boutonCompte.disabled = true;
+        afficherMessage("⏳ Un instant…");
+
+        if (mode === "inscription") {
+          const { data, error } = await client.auth.signUp({ email: email, password: motDePasse });
+          if (error) afficherMessage(erreurEnFrancais(error), "erreur");
+          else if (!data.session) afficherMessage("📧 Compte créé ! Confirmez votre email (regardez votre boîte mail), puis connectez-vous.", "ok");
+        } else {
+          const { error } = await client.auth.signInWithPassword({ email: email, password: motDePasse });
+          if (error) afficherMessage(erreurEnFrancais(error), "erreur");
+        }
+        boutonCompte.disabled = false;
+      });
+
+      // Déconnexion
+      document.getElementById("bouton-deconnexion").addEventListener("click", async () => {
+        await client.auth.signOut();
+        changerMode("connexion");
+      });
+
+      // Supabase prévient le site à chaque connexion / déconnexion (et au chargement de la page)
+      if (client) {
+        client.auth.onAuthStateChange((evenementAuth, session) => {
+          mettreAJourCompte(session ? session.user : null);
+        });
+      }
+    </script>
   </body>
 </html>
