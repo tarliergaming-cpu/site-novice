@@ -710,10 +710,10 @@
           <!-- Carte 2 : régie à la semaine (mise en avant avec un cadre rouge) -->
           <div class="tarif mis-en-avant apparait">
             <span class="ruban">⭐ Le plus avantageux</span>
-            <span class="etiquette">Régie</span>
+            <span class="etiquette">Montages Videos</span>
             <h3>À la semaine</h3>
             <p class="prix">339 €<small> / semaine</small></p>
-            <p class="detail">La même chose toute la semaine, pour bien moins cher qu'à la journée.</p>
+            <p class="detail">Un montage qualitatifs prend du temps et se fait sur un delai de 1 semaine .</p>
             <button class="bouton bouton-formule" type="button" data-formule="semaine">📅 Choisir ma date</button>
             <p class="info-paiement">🔐 Paiement avec ton compte, après la date</p>
           </div>
@@ -723,7 +723,7 @@
             <h3>Création de site</h3>
             <p class="prix fourchette"><small>de</small> 799 €<small> à</small> 1 499 €</p>
             <p class="detail">Le prix dépend de ta demande (nombre de pages, boutique, réservations…). On en parle d'abord ensemble.</p>
-            <button class="bouton" type="button" id="bouton-devis">📅 Demander un devis</button>
+<button class="bouton" type="button" id="bouton-devis">📅 Choisir ma date</button>
             <p class="info-paiement">Sur devis, selon ton projet</p>
           </div>
         </div>
@@ -812,9 +812,9 @@
       /* 💳 PAIEMENT STRIPE (régie)
          👉 Crée tes 2 "liens de paiement" sur stripe.com (Catalogue de produits → Liens de paiement),
             puis colle-les ici à la place de COLLE_ICI... (ils commencent par https://buy.stripe.com/) */
-      const FORMULES = {
-        jour:    { nom: "Régie à la journée", prix: "90 €",  lienStripe: "COLLE_ICI_TON_LIEN_STRIPE_90_EUROS" },
-        semaine: { nom: "Régie à la semaine", prix: "339 €", lienStripe: "COLLE_ICI_TON_LIEN_STRIPE_339_EUROS" },
+      const FORMULES = {        jour:    { nom: "Régie à la journée", prix: "90 €",  lienStripe: "https://buy.stripe.com/test_00w7sE80jgGW6aA1CedUY02" },
+                              semaine: { nom: "Montages vidéo à la semaine", prix: "339 €", lienStripe: "https://buy.stripe.com/test_7sYdR20xR0HY7eE4OqdUY01" },
+        site:    { nom: "Création de site", prix: "799 €", lienStripe: "https://buy.stripe.com/test_bJefZa80jduKbuUbcOdUY00" },
       };
       let formuleChoisie = null;       // "jour", "semaine", ou null (= simple demande de rendez-vous)
       let utilisateurConnecte = null;  // rempli par le script des comptes (plus bas) quand le client est connecté
@@ -1038,7 +1038,7 @@
 
       // "Demander un devis" ouvre la fenêtre de réservation avec le bon service
       document.getElementById("bouton-devis").addEventListener("click", () => {
-        ouvrirFenetre("Création de site (devis)");
+                ouvrirFenetre(FORMULES.site.nom, "site");
       });
     </script>
 
