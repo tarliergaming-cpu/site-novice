@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Politique de confidentialité — ICE CUBE</title>
+    <meta name="description" content="Comment icecube.site protège vos données personnelles (RGPD) : données collectées, durée de conservation, cookies et vos droits." />
+
+    <style>
+      /* Mêmes couleurs que la page d'accueil (index.html) */
+      :root {
+        --rouge: #ff1a1a;
+        --vert: #93c5fd;
+        --vert-fonce: #166534;
+        --texte: #1f2937;
+        --gris: #6b7280;
+        --fond: #f8faf9;
+        --blanc: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        color: var(--texte);
+        background: var(--fond);
+        line-height: 1.7;
+      }
+
+      /* Barre du haut */
+      .menu {
+        position: sticky; top: 0; z-index: 10;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 14px 6vw;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+      }
+      .logo { font-weight: 800; font-size: 20px; color: var(--texte); text-decoration: none; }
+      .logo span { color: var(--rouge); }
+      .retour { color: var(--texte); font-weight: 600; text-decoration: none; font-size: 15px; }
+      .retour:hover { color: var(--rouge); }
+
+      /* Contenu */
+      main { max-width: 820px; margin: 0 auto; padding: 50px 6vw 70px; }
+      h1 { font-size: clamp(30px, 5vw, 42px); margin: 0 0 6px; }
+      h1::after {
+        content: ""; display: block;
+        width: 60px; height: 5px; margin-top: 14px; border-radius: 3px;
+        background: linear-gradient(90deg, var(--rouge), var(--vert));
+      }
+      .maj { color: var(--gris); font-size: 14px; margin-bottom: 30px; }
+      h2 {
+        font-size: 21px; margin: 40px 0 12px;
+        padding-left: 12px; border-left: 5px solid var(--rouge);
+      }
+      .resume {
+        background: var(--blanc); border-radius: 16px; padding: 20px 24px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        border-top: 5px solid var(--vert);
+      }
+      .resume ul { margin: 8px 0 0; padding-left: 20px; }
+      a { color: #2563eb; }
+
+      /* Tableaux : défilent sur le côté sur petit écran au lieu de déborder */
+      .tableau { overflow-x: auto; }
+      table {
+        width: 100%; border-collapse: collapse; background: var(--blanc);
+        border-radius: 12px; overflow: hidden; font-size: 15px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      }
+      th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid #e5e7eb; }
+      th { background: #f3f4f6; font-size: 14px; }
+      tr:last-child td { border-bottom: none; }
+
+      /* ✏️ Les infos à vérifier sont surlignées en jaune : cherche "À COMPLÉTER" dans le code */
+      .a-completer {
+        background: #fef3c7; color: #92400e; font-weight: 600;
+        padding: 1px 6px; border-radius: 6px;
+      }
+
+      footer {
+        background: var(--texte); color: #d1d5db; text-align: center;
+        padding: 30px 6vw; font-size: 14px;
+      }
+      footer a { color: var(--vert); }
+    </style>
+  </head>
+
+  <body>
+    <header class="menu">
+      <a class="logo" href="index.html">ICE CUBE<span>.</span></a>
+      <a class="retour" href="index.html">← Retour au site</a>
+    </header>
+
+    <main>
+      <h1>Politique de confidentialité</h1>
+      <p class="maj">Dernière mise à jour : 11 décembre 2026</p>
+
+      <div class="resume">
+        <strong>🔒 En bref</strong>
+        <ul>
+          <li>Je collecte uniquement ce qui sert à répondre à vos demandes, gérer votre compte et vos paiements.</li>
+          <li>Aucune publicité, aucun pistage, aucune revente de vos données.</li>
+          <li>Je ne vois jamais votre mot de passe ni votre carte bancaire.</li>
+          <li>Vous pouvez à tout moment demander à voir, corriger ou supprimer vos données.</li>
+        </ul>
+      </div>
+
+      <h2>1. Qui est responsable de vos données ?</h2>
+      <p>
+        Lucas Tarlier, éditeur du site icecube.site
+        (voir les <a href="mentions-legales.html">mentions légales</a>).<br />
+        Contact : <a href="mailto:tarliergaming@gmail.com">tarliergaming@gmail.com</a>
+      </p>
+
+      <h2>2. Quelles données, pourquoi, et combien de temps ?</h2>
+      <div class="tableau">
+        <table>
+          <tr>
+            <th>Quand ?</th>
+            <th>Données</th>
+            <th>Pourquoi (base légale)</th>
+            <th>Durée de conservation</th>
+          </tr>
+          <tr>
+            <td>Demande de rendez-vous ou de devis</td>
+            <td>Nom, e-mail, message, date et heure choisies</td>
+            <td>Répondre à votre demande avant un éventuel contrat (mesures précontractuelles)</td>
+            <td>3 ans après notre dernier échange</td>
+          </tr>
+          <tr>
+            <td>Création d'un compte</td>
+            <td>E-mail, mot de passe (chiffré, illisible même pour moi)</td>
+            <td>Vous permettre de vous connecter et de payer (exécution du contrat)</td>
+            <td>Jusqu'à la suppression du compte, ou 3 ans sans connexion</td>
+          </tr>
+          <tr>
+            <td>Paiement</td>
+            <td>E-mail, prestation choisie, montant, date. La carte bancaire est gérée uniquement par Stripe.</td>
+            <td>Exécuter la commande et respecter les obligations comptables (contrat et obligation légale)</td>
+            <td>10 ans pour les pièces comptables (obligation légale)</td>
+          </tr>
+          <tr>
+            <td>Visite du site</td>
+            <td>Adresse IP et informations techniques du navigateur, enregistrées par l'hébergeur</td>
+            <td>Sécurité et bon fonctionnement du site (intérêt légitime)</td>
+            <td>Selon la politique de l'hébergeur (GitHub)</td>
+          </tr>
+        </table>
+      </div>
+      <p>Vos données ne sont <strong>jamais vendues</strong>, ni utilisées pour de la publicité ou du profilage.</p>
+
+      <h2>3. Qui peut voir vos données ?</h2>
+      <p>Seulement moi, et les prestataires techniques indispensables au site :</p>
+      <div class="tableau">
+        <table>
+          <tr><th>Prestataire</th><th>Rôle</th></tr>
+          <tr>
+            <td><a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub</a> (États-Unis)</td>
+            <td>Hébergement du site</td>
+          </tr>
+          <tr>
+            <td><a href="https://supabase.com/privacy" rel="noopener">Supabase</a></td>
+            <!-- ✏️ Union européenne (Irlande, région AWS eu-west-1) : la région de ton projet (Supabase → Project Settings → General → Region), ex. "Europe (Francfort)" -->
+            <td>Gestion des comptes (e-mail et mot de passe chiffré). Serveurs : Union européenne (Irlande, région AWS eu-west-1)</td>
+          </tr>
+          <tr>
+            <td><a href="https://stripe.com/fr/privacy" rel="noopener">Stripe</a> (Irlande / États-Unis)</td>
+            <td>Paiement sécurisé par carte bancaire</td>
+          </tr>
+          <tr>
+            <td><a href="https://policies.google.com/privacy?hl=fr" rel="noopener">Google (Gmail)</a></td>
+            <td>Réception des e-mails de demande de rendez-vous</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net" rel="noopener">jsDelivr</a></td>
+            <td>Chargement de l'outil technique de connexion (votre adresse IP lui est transmise)</td>
+          </tr>
+        </table>
+      </div>
+      <p>
+        Certains de ces prestataires sont situés hors de l'Union européenne, notamment aux États-Unis.
+        Ces transferts sont encadrés par le cadre de protection des données UE–États-Unis
+        (Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne.
+      </p>
+
+      <h2>4. Cookies et stockage sur votre appareil</h2>
+      <p>
+        Ce site <strong>n'utilise aucun cookie publicitaire ni de mesure d'audience</strong>.
+        C'est pour cela qu'il n'y a pas de bandeau cookies.
+      </p>
+      <p>
+        Quand vous vous connectez, votre navigateur garde une petite information de session
+        (dans son « stockage local ») pour que vous restiez connecté. Elle est
+        <strong>strictement nécessaire</strong> au service que vous demandez : la loi ne demande donc pas
+        votre accord pour celle-ci. Elle est supprimée quand vous cliquez sur « Se déconnecter ».
+      </p>
+      <p>
+        Au moment du paiement, vous êtes envoyé sur les pages de Stripe, qui utilisent leurs propres
+        cookies de sécurité (lutte contre la fraude), décrits dans
+        <a href="https://stripe.com/fr/cookies-policy/legal" rel="noopener">la politique cookies de Stripe</a>.
+      </p>
+
+      <h2>5. Comment vos données sont protégées</h2>
+      <ul>
+        <li>Tout le site est en <strong>HTTPS</strong> (connexion chiffrée 🔒).</li>
+        <li>Les mots de passe sont <strong>chiffrés</strong> par Supabase : personne ne peut les lire, pas même moi.</li>
+        <li>Les cartes bancaires sont saisies <strong>uniquement chez Stripe</strong>, certifié PCI-DSS (la norme de sécurité des banques).</li>
+        <li>Je ne collecte que le strict nécessaire.</li>
+      </ul>
+
+      <h2>6. Vos droits</h2>
+      <p>Selon le RGPD, vous pouvez à tout moment :</p>
+      <ul>
+        <li><strong>voir</strong> les données que j'ai sur vous (droit d'accès) ;</li>
+        <li>les <strong>corriger</strong> (droit de rectification) ;</li>
+        <li>les <strong>supprimer</strong>, y compris votre compte (droit à l'effacement) ;</li>
+        <li>vous <strong>opposer</strong> à leur utilisation ou en <strong>limiter</strong> l'usage ;</li>
+        <li>les <strong>récupérer</strong> dans un format lisible (droit à la portabilité).</li>
+      </ul>
+      <p>
+        👉 Il suffit d'écrire à <a href="mailto:tarliergaming@gmail.com">tarliergaming@gmail.com</a>
+        depuis l'adresse e-mail concernée. Je réponds sous <strong>un mois</strong> maximum.
+      </p>
+      <p>
+        Si vous pensez que vos droits ne sont pas respectés, vous pouvez déposer une réclamation auprès de la
+        <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>
+        (3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07).
+      </p>
+
+      <h2>7. Modifications</h2>
+      <p>
+        Cette page peut évoluer (par exemple si le site ajoute un nouveau service).
+        La date de dernière mise à jour est indiquée en haut.
+      </p>
+    </main>
+
+    <footer>
+      <p>© 2026 Lucas Tarlier — icecube.site</p>
+      <p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
+    </footer>
+  </body>
+</html>

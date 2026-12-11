@@ -465,6 +465,9 @@
       .formulaire .bouton { border: none; cursor: pointer; font-size: 16px; width: 100%; }
       .formulaire .bouton:disabled { opacity: 0.4; cursor: default; transform: none; box-shadow: none; }
       .confirmation { color: var(--vert-fonce); font-weight: 600; }
+      /* 🔒 Petite phrase RGPD sous les formulaires */
+      .mention-rgpd { font-size: 12.5px; color: var(--gris); line-height: 1.5; margin: 12px 0 0; }
+      .mention-rgpd a { color: inherit; }
 
       /* ---------- Animation : les blocs apparaissent quand on descend ---------- */
       .apparait { opacity: 0; transform: translateY(30px); transition: opacity 0.8s, transform 0.8s; }
@@ -591,6 +594,8 @@
               <p class="resume" id="resume">Aucun créneau choisi pour l'instant.</p>
               <button class="bouton" id="bouton-reserver" type="submit" disabled>Demander ce rendez-vous</button>
               <p class="confirmation" id="confirmation"></p>
+              <p class="mention-rgpd">🔒 Votre nom, e-mail et message servent uniquement à répondre à votre demande. Ils ne sont jamais revendus.
+                <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></p>
             </form>
           </div>
         </div>
@@ -618,6 +623,8 @@
 
           <p class="message-compte" id="message-compte"></p>
           <button class="bouton" id="bouton-compte" type="submit">Se connecter</button>
+          <p class="mention-rgpd">🔒 Votre e-mail sert uniquement à gérer votre compte et vos paiements. Votre mot de passe est chiffré : personne ne peut le lire.
+            <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></p>
         </form>
       </div>
 
@@ -786,6 +793,7 @@
         <a href="https://unsplash.com/photos/KR2mdHJ5qMg">Luke Chesser</a>
       </p>
       <p>Carte du monde : <a href="https://www.naturalearthdata.com/">Natural Earth</a> (domaine public)</p>
+      <p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
     </footer>
 
     <!-- ⚙️ Petit script : fait apparaître les blocs quand on descend dans la page -->

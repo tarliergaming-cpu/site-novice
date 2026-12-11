@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mentions légales — ICE CUBE</title>
+    <meta name="description" content="Mentions légales du site icecube.site : éditeur, hébergeur, propriété intellectuelle." />
+
+    <style>
+      /* Mêmes couleurs que la page d'accueil (index.html) */
+      :root {
+        --rouge: #ff1a1a;
+        --vert: #93c5fd;
+        --vert-fonce: #166534;
+        --texte: #1f2937;
+        --gris: #6b7280;
+        --fond: #f8faf9;
+        --blanc: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        color: var(--texte);
+        background: var(--fond);
+        line-height: 1.7;
+      }
+
+      /* Barre du haut */
+      .menu {
+        position: sticky; top: 0; z-index: 10;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 14px 6vw;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+      }
+      .logo { font-weight: 800; font-size: 20px; color: var(--texte); text-decoration: none; }
+      .logo span { color: var(--rouge); }
+      .retour { color: var(--texte); font-weight: 600; text-decoration: none; font-size: 15px; }
+      .retour:hover { color: var(--rouge); }
+
+      /* Contenu */
+      main { max-width: 820px; margin: 0 auto; padding: 50px 6vw 70px; }
+      h1 { font-size: clamp(30px, 5vw, 42px); margin: 0 0 6px; }
+      h1::after {
+        content: ""; display: block;
+        width: 60px; height: 5px; margin-top: 14px; border-radius: 3px;
+        background: linear-gradient(90deg, var(--rouge), var(--vert));
+      }
+      .maj { color: var(--gris); font-size: 14px; margin-bottom: 36px; }
+      h2 {
+        font-size: 21px; margin: 40px 0 12px;
+        padding-left: 12px; border-left: 5px solid var(--rouge);
+      }
+      .carte {
+        background: var(--blanc); border-radius: 16px; padding: 20px 24px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      }
+      .carte p { margin: 6px 0; }
+      a { color: #2563eb; }
+
+      /* ✏️ Les infos à remplir sont surlignées en jaune : cherche "À COMPLÉTER" dans le code */
+      .a-completer {
+        background: #fef3c7; color: #92400e; font-weight: 600;
+        padding: 1px 6px; border-radius: 6px;
+      }
+
+      footer {
+        background: var(--texte); color: #d1d5db; text-align: center;
+        padding: 30px 6vw; font-size: 14px;
+      }
+      footer a { color: var(--vert); }
+    </style>
+  </head>
+
+  <body>
+    <header class="menu">
+      <a class="logo" href="index.html">ICE CUBE<span>.</span></a>
+      <a class="retour" href="index.html">← Retour au site</a>
+    </header>
+
+    <main>
+      <h1>Mentions légales</h1>
+      <p class="maj">Dernière mise à jour : 11 décembre 2026</p>
+
+      <!-- 1. Qui édite le site (obligatoire : loi n° 2004-575 du 21 juin 2004, article 6) -->
+      <h2>1. Éditeur du site</h2>
+      <div class="carte">
+        <p><strong>Nom :</strong> Lucas Tarlier</p>
+        <!-- ✏️ À COMPLÉTER : ex. "Entrepreneur individuel (EI) — micro-entreprise" ou "Particulier" -->
+        <p><strong>Statut :</strong> <span class="Entrepreneur Individuel">À COMPLÉTER (ex. Entrepreneur individuel — micro-entreprise)</span></p>
+        <!-- ✏️ À COMPLÉTER : ton numéro SIRET (14 chiffres) si tu es auto-entrepreneur -->
+        <p><strong>SIRET :</strong> <span class="a-completer">À COMPLÉTER</span></p>
+        <!-- ✏️ À COMPLÉTER : 56 rue d'oisy Neuville St Remy FRANCE(ou celle de ta domiciliation) -->
+        <p><strong>Adresse :</strong> <span class="56 rue d'oisy neuville st Remy FRANCE ">À COMPLÉTER</span></p>
+        <p><strong>E-mail :</strong> <a href="mailto:tarliergaming@gmail.com">tarliergaming@gmail.com</a></p>
+        <p><strong>Directeur de la publication :</strong> Lucas Tarlier</p>
+      </div>
+
+      <h2>2. Hébergeur</h2>
+      <div class="carte">
+        <p><strong>GitHub, Inc.</strong> (service GitHub Pages)</p>
+        <p>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</p>
+        <p>Site : <a href="https://github.com" rel="noopener">github.com</a></p>
+      </div>
+
+      <h2>3. Propriété intellectuelle</h2>
+      <p>
+        Les textes, la mise en page et le code de ce site appartiennent à Lucas Tarlier.
+        Toute reproduction sans autorisation est interdite.
+      </p>
+      <p>
+        Certaines photos proviennent d'<a href="https://unsplash.com/license" rel="noopener">Unsplash</a>
+        (licence gratuite), avec le nom de leurs auteurs indiqué en bas de la page d'accueil.
+        La carte du monde provient de <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a> (domaine public).
+      </p>
+
+      <h2>4. Données personnelles et cookies</h2>
+      <p>
+        Ce site n'utilise <strong>aucun cookie publicitaire ni de mesure d'audience</strong>.
+        Pour savoir quelles données sont collectées, pourquoi, et comment exercer vos droits,
+        consultez la <a href="confidentialite.html">politique de confidentialité</a>.
+      </p>
+
+      <h2>5. Paiements</h2>
+      <p>
+        Les paiements sont traités par <strong>Stripe</strong>. Vos coordonnées bancaires sont saisies
+        directement sur les pages sécurisées de Stripe : elles ne passent jamais par ce site
+        et ne sont jamais visibles par l'éditeur.
+      </p>
+    </main>
+
+    <footer>
+      <p>© 2026 Lucas Tarlier — icecube.site</p>
+      <p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
+    </footer>
+  </body>
+</html>
